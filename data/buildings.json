@@ -1,0 +1,321 @@
+{
+  "_说明": "校区与教学楼白名单。只收录真正用于上课的教学楼/教学楼群，体育场馆、纯实验室、医院、门市等已排除。default=true 表示该校区默认勾选。code 是教务系统 JXLDM。",
+  "campuses": [
+    {
+      "code": "01",
+      "name": "前卫校区",
+      "short": "前卫",
+      "buildings": [
+        {
+          "code": "96",
+          "name": "逸夫楼",
+          "default": true
+        },
+        {
+          "code": "117",
+          "name": "敬信教学楼",
+          "default": true
+        },
+        {
+          "code": "68",
+          "name": "第三教学楼",
+          "default": true
+        },
+        {
+          "code": "84",
+          "name": "李四光楼",
+          "default": true
+        },
+        {
+          "code": "100",
+          "name": "萃文教学楼",
+          "default": true
+        },
+        {
+          "code": "464",
+          "name": "唐敖庆楼"
+        },
+        {
+          "code": "463",
+          "name": "李四光实验楼"
+        },
+        {
+          "code": "382",
+          "name": "物理楼"
+        },
+        {
+          "code": "122",
+          "name": "理化楼"
+        },
+        {
+          "code": "121",
+          "name": "外语楼"
+        },
+        {
+          "code": "92",
+          "name": "化学楼"
+        },
+        {
+          "code": "107",
+          "name": "计算机新楼"
+        },
+        {
+          "code": "60",
+          "name": "行政楼"
+        },
+        {
+          "code": "103",
+          "name": "文科实验楼"
+        },
+        {
+          "code": "110",
+          "name": "王湘浩楼"
+        },
+        {
+          "code": "20332",
+          "name": "法学楼"
+        },
+        {
+          "code": "506",
+          "name": "正新楼"
+        },
+        {
+          "code": "127",
+          "name": "数学楼"
+        }
+      ]
+    },
+    {
+      "code": "02",
+      "name": "南岭校区",
+      "short": "南岭",
+      "buildings": [
+        {
+          "code": "65",
+          "name": "逸夫楼",
+          "default": true
+        },
+        {
+          "code": "73",
+          "name": "一教",
+          "default": true,
+          "alias": [
+            "(一)",
+            "（一）"
+          ]
+        },
+        {
+          "code": "82",
+          "name": "二教",
+          "default": true,
+          "alias": [
+            "(二)",
+            "（二）"
+          ]
+        },
+        {
+          "code": "2",
+          "name": "三教",
+          "default": true,
+          "alias": [
+            "(三)",
+            "（三）"
+          ]
+        },
+        {
+          "code": "204",
+          "name": "机械材料馆",
+          "default": true
+        },
+        {
+          "code": "133",
+          "name": "交通馆"
+        },
+        {
+          "code": "2024052305",
+          "name": "基础科学实验馆"
+        },
+        {
+          "code": "124",
+          "name": "基础实验楼"
+        },
+        {
+          "code": "128",
+          "name": "能源动力大楼"
+        },
+        {
+          "code": "111",
+          "name": "汽车交通实验馆"
+        },
+        {
+          "code": "118",
+          "name": "计算中心楼"
+        },
+        {
+          "code": "24",
+          "name": "汽车大楼"
+        }
+      ]
+    },
+    {
+      "code": "03",
+      "name": "新民校区",
+      "short": "新民",
+      "buildings": [
+        {
+          "code": "72",
+          "name": "第一教学楼",
+          "default": true
+        },
+        {
+          "code": "322",
+          "name": "第二教学楼",
+          "default": true
+        },
+        {
+          "code": "303",
+          "name": "基础教学楼",
+          "default": true
+        },
+        {
+          "code": "2024052307",
+          "name": "通汇大厦"
+        },
+        {
+          "code": "2024052308",
+          "name": "通汇大厦附属"
+        },
+        {
+          "code": "1104",
+          "name": "公共卫生学院前楼"
+        },
+        {
+          "code": "1106",
+          "name": "公共卫生学院后楼"
+        },
+        {
+          "code": "1105",
+          "name": "放射医学楼"
+        },
+        {
+          "code": "1113",
+          "name": "药学院"
+        },
+        {
+          "code": "125",
+          "name": "义和路"
+        }
+      ]
+    },
+    {
+      "code": "04",
+      "name": "朝阳校区",
+      "short": "朝阳",
+      "buildings": [
+        {
+          "code": "105",
+          "name": "地质宫",
+          "default": true
+        },
+        {
+          "code": "101",
+          "name": "鸽子楼",
+          "default": true
+        },
+        {
+          "code": "94",
+          "name": "水工楼",
+          "default": true
+        },
+        {
+          "code": "4",
+          "name": "岩化楼"
+        },
+        {
+          "code": "20260518",
+          "name": "黄大年楼"
+        },
+        {
+          "code": "2024052302",
+          "name": "钻采楼"
+        },
+        {
+          "code": "95",
+          "name": "实验楼"
+        }
+      ]
+    },
+    {
+      "code": "05",
+      "name": "南湖校区",
+      "short": "南湖",
+      "buildings": [
+        {
+          "code": "83",
+          "name": "第一教学楼",
+          "default": true
+        },
+        {
+          "code": "106",
+          "name": "第2教学楼",
+          "default": true
+        },
+        {
+          "code": "89",
+          "name": "第1教学楼",
+          "default": true
+        },
+        {
+          "code": "76",
+          "name": "第3教学楼"
+        },
+        {
+          "code": "443",
+          "name": "基础教学楼"
+        }
+      ]
+    },
+    {
+      "code": "06",
+      "name": "和平校区",
+      "short": "和平",
+      "buildings": [
+        {
+          "code": "200",
+          "name": "科学讲堂",
+          "default": true
+        },
+        {
+          "code": "51",
+          "name": "植物科学楼",
+          "default": true
+        },
+        {
+          "code": "603",
+          "name": "管理楼",
+          "default": true
+        },
+        {
+          "code": "1003",
+          "name": "实验教学中心楼"
+        },
+        {
+          "code": "201",
+          "name": "兽医实验楼"
+        },
+        {
+          "code": "2024052304",
+          "name": "食品楼"
+        },
+        {
+          "code": "1004",
+          "name": "动物科学学院楼"
+        },
+        {
+          "code": "1102",
+          "name": "基础楼"
+        }
+      ]
+    }
+  ]
+}

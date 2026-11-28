@@ -1,0 +1,19 @@
+cookie.txt
+.secrets/
+.shot/
+__pycache__/
+*.pyc
+
+# 本地调试
+*.tmp
+.shot-*.png
+scripts/_*
+
+# 发布产物：deploy/ 是临时目录；docs/ 要提交，GitHub Pages 从 docs/ 发布
+deploy/
+
+# 快照是可用 cookie 重新抓取的中间产物，体积大，不进仓库
+data/snapshots/
+
+# 分享海报本地生成，内容与线上重复，不进仓库
+share-qr.png
