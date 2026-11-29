@@ -41,7 +41,9 @@ def main():
     ap.add_argument("--out", default=os.path.join(BASE, "share-qr.png"))
     ap.add_argument("--title", default="吉大空教室看板")
     ap.add_argument("--sub", default="六大校区 · 60 栋教学楼 · 扫码即看")
+    ap.add_argument("--accent", default="14,159,110", help='顶部色条 "r,g,b"')
     args = ap.parse_args()
+    accent = tuple(int(x) for x in args.accent.split(","))
 
     qr = qrcode.QRCode(version=None, error_correction=qrcode.constants.ERROR_CORRECT_M,
                        box_size=12, border=2)
@@ -58,7 +60,7 @@ def main():
     canvas = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(canvas)
 
-    d.rectangle([0, 0, W, 8], fill=(14, 159, 110))
+    d.rectangle([0, 0, W, 8], fill=accent)
 
     centered(d, 54, args.title, font(46), (15, 23, 42))
     centered(d, 122, args.sub, font(24, bold=False), (100, 116, 139))

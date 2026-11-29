@@ -23,6 +23,7 @@ https://beizhinanju1.github.io/jlu-classroom/
 ```
 
 - **发布**：`python scripts/publish_pages.py` —— 一条命令完成打包（元信息写成绝对地址）→ 生成 `docs/` → git 提交 → 推送。只生成不推送用 `--no-push`。
+- **每晚顺手更新**：`python scripts/nightly_update.py` —— 由通知站的 21:00 定时任务调用。先验证教务 Cookie；有效才抓今天起 7 天并发布，失效则打印 `CLASSROOM_SKIP` 后跳过（教务会话几小时就过期，这是常态），绝不中断通知站流程。手动跑也可以用它。
 - **首次上线**：仓库 Settings → Pages → Source 选 `Deploy from a branch`，分支 `main`、目录 `/docs`，保存后 1–2 分钟生效。
 - **二维码**：`python scripts/make_qr.py` 生成 `share-qr.png`（760×940 海报），发群/发朋友圈直接甩图。
 - **分享元信息**：`scripts/make_assets.py` 生成 PWA 图标与 1200×630 分享封面，转发到微信/QQ 能显示缩略图。
@@ -281,6 +282,7 @@ jlu-classroom-board/
 │  ├─ make_qr.py           生成分享二维码海报
 │  ├─ make_deploy.py       打包 deploy/
 │  ├─ publish_pages.py     打包 + 提交 + 推送 GitHub Pages
+│  ├─ nightly_update.py    夜间自动更新（Cookie 有效才抓，失效则跳过）
 │  ├─ menu.py              交互式菜单
 │  └─ build_demo.py        生成示例数据
 ├─ 抓取数据.bat
