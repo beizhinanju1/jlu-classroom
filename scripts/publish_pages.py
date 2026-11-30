@@ -106,11 +106,18 @@ def main():
     print("\n已提交：", out.splitlines()[0] if out else "")
 
     code, out, err = git("push", "origin", "main")
-    if code != 0:
-        print("git push 失败：", err)
-        print("手动重试：\"%s\" -c http.schannelCheckRevoke=false push origin main" % GIT)
+    if code == 0:
+        print("已推送。线上地址：" + args.site_url)
         return
-    print("已推送。线上地址：" + args.site_url)
+    # 偶发 schannel/TLS 抖动，重试一次；仍失败必须返回非零，否则
+    # nightly_update.py 会把「没推送成功」误报成 CLASSROOM_OK。
+    print("git push 失败，重试一次：", err[:120])
+    code, out, err = git("push", "origin", "main")
+    if code != 0:
+        print("git push 二次失败：", err)
+        print("手动重试：\"%s\" -c http.schannelCheckRevoke=false push origin main" % GIT)
+        raise SystemExit(3)
+    print("已推送（重试成功）。线上地址：" + args.site_url)
 
 
 if __name__ == "__main__":
