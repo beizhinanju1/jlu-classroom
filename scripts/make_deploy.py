@@ -57,6 +57,9 @@ def main():
     os.makedirs(os.path.join(DEPLOY, "data"), exist_ok=True)
     shutil.copy2(os.path.join(BASE, "data", "board-data.js"),
                  os.path.join(DEPLOY, "data", "board-data.js"))
+    # 临时占用例外（考试封楼等），前端 isFree() 会叠加，必须一起发布
+    shutil.copy2(os.path.join(BASE, "data", "exceptions.js"),
+                 os.path.join(DEPLOY, "data", "exceptions.js"))
     for name in ["index.html", "manifest.webmanifest"]:
         shutil.copy2(os.path.join(BASE, name), os.path.join(DEPLOY, name))
 
@@ -77,7 +80,7 @@ def main():
             total += os.path.getsize(os.path.join(root, f))
             cnt += 1
     print("发布包已生成：%s（%d 文件，%.2f MB）" % (DEPLOY, cnt, total / 1024 / 1024))
-    print("包含：index.html、assets/、data/board-data.js、manifest.webmanifest")
+    print("包含：index.html、assets/、data/board-data.js、data/exceptions.js、manifest.webmanifest")
     if args.site_url:
         print("元信息指向：", args.site_url)
 

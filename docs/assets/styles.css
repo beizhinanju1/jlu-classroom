@@ -14,6 +14,8 @@
   --free-2: #0e9f6e;        /* 深绿：连续 4 节以上，与浅绿拉开明显色差 */
   --free-line: #9cdcc0;     /* 浅绿边框 */
   --free-2-line: #0b825a;   /* 深绿边框：比深绿本身略深，强化区分 */
+  --blocked: #fde2e2;       /* 考试/活动封楼：红色系，与普通占用的浅灰分开 */
+  --blocked-line: #f6b8b8;
   --busy: #edf1f7;
   --busy-line: #e2e8f1;
   --amber: #b45309;
@@ -355,6 +357,7 @@ select:focus, input:focus {
 }
 .c.f { background: var(--free-1); border-color: var(--free-line); }
 .c.f.long { background: var(--free-2); border-color: var(--free-2-line); }
+.c.blk { background: var(--blocked); border-color: var(--blocked-line); }
 .c.dim { opacity: .55; }
 .c.dim:hover { opacity: .85; }
 .c:hover { transform: scale(1.18); z-index: 3; box-shadow: 0 2px 8px -2px rgba(16,24,40,.3); }
@@ -376,6 +379,7 @@ select:focus, input:focus {
 .sw { width: 18px; height: 11px; border-radius: 3px; border: 1px solid var(--busy-line); background: var(--busy); display: inline-block; }
 .sw.free { background: var(--free-1); border-color: var(--free-line); }
 .sw.free.long { background: var(--free-2); border-color: var(--free-2-line); }
+.sw.blk { background: var(--blocked); border-color: var(--blocked-line); }
 .sw.dim { opacity: .3; }
 .note { font-size: 11.5px; color: var(--muted); line-height: 1.75; max-width: 980px; }
 
@@ -444,6 +448,7 @@ select:focus, input:focus {
 .tl .v { height: 10px; border-radius: 3px; background: var(--busy); border: 1px solid var(--busy-line); }
 .tl .v.f { background: var(--free-1); border-color: var(--free-line); }
 .tl .v.long { background: var(--free-2); border-color: var(--free-2-line); }
+.tl .v.blk { background: var(--blocked); border-color: var(--blocked-line); }
 .tl .t { color: var(--muted); font-variant-numeric: tabular-nums; }
 .tl .s { text-align: right; font-size: 11px; color: var(--ink-2); }
 .tl .s.f { color: #07684a; font-weight: 600; }

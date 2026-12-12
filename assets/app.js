@@ -1,10 +1,12 @@
 /* 吉大空教室看板 · 前端逻辑（多校区版）
-   数据来源：data/board-data.js（由 scripts/fetch_kxjs.py 生成）
+   数据来源：
+     data/board-data.js  —— 由 scripts/fetch_kxjs.py 生成的课表快照
+     data/exceptions.js  —— 临时占用例外（考试封楼、活动占用），由人工按通知维护
    结构：
      snapshots[date].meta.campuses  = [{code,name,short}]
      snapshots[date].meta.buildings = [{code,name,campus,campus_code,short,default,rooms}]
      snapshots[date].rooms          = [[楼栋代码, 教室名, 类型, 座位数, "12位0/1串"]]
-   1 = 该节空闲。 */
+   1 = 该节无排课；最终是否可自习由 isFree() 叠加例外后决定。 */
 (function () {
   'use strict';
 
@@ -108,7 +110,22 @@
     return isFullDay() ? '整天空闲'
       : (state.s === state.e ? '第 ' + state.s + ' 节全空' : '第 ' + state.s + '–' + state.e + ' 节全空');
   }
-  function isFree(room, p) { return room.free.charAt(p - 1) === '1'; }
+  /* 临时占用例外（考试封楼、活动占用等）来自 data/exceptions.js。
+     所有空闲判定都收敛在 isFree()，在这里叠加一次，格子颜色、概览计数、
+     “只看全空”筛选、抽屉时间轴和空闲区间就都会同步生效。 */
+  function dayExceptions() { return (window.ROOM_EXCEPTIONS || {})[state.date] || []; }
+  function blockReason(room, p) {
+    var exs = dayExceptions();
+    for (var i = 0; i < exs.length; i++) {
+      var ps = exs[i].buildings && exs[i].buildings[String(room.bc)];
+      if (ps && ps.indexOf(p) >= 0) return exs[i];
+    }
+    return null;
+  }
+  function isFree(room, p) {
+    if (blockReason(room, p)) return false;
+    return room.free.charAt(p - 1) === '1';
+  }
   function freeInRange(room) {
     for (var p = state.s; p <= state.e; p++) if (!isFree(room, p)) return false;
     return true;
@@ -431,10 +448,13 @@
       var q = '<div class="quad">';
       for (var p = g * 4 + 1; p <= g * 4 + 4; p++) {
         var free = isFree(r, p);
-        var cls = 'c' + (free ? ' f' : '');
+        var blk = blockReason(r, p);
+        var cls = 'c' + (free ? ' f' : '') + (blk ? ' blk' : '');
         if (free && runLen(r, p) >= 4) cls += ' long';
         if (p < state.s || p > state.e) cls += ' dim';
-        q += '<i class="' + cls + '" data-p="' + p + '"></i>';
+        q += '<i class="' + cls + '" data-p="' + p + '"' +
+          (blk ? ' title="' + esc(blk.reason + ' · ' + blk.note) + '"' : '') +
+          '></i>';
       }
       q += '</div>';
       cells += q;
@@ -469,13 +489,14 @@
 
     var tl = P.map(function (pp) {
       var f = isFree(r, pp.n);
+      var blk = blockReason(r, pp.n);
       var long = f && runLen(r, pp.n) >= 4;
       var inRange = pp.n >= state.s && pp.n <= state.e;
       return '<div class="tl" style="' + (inRange ? '' : 'opacity:.45') + '">' +
         '<span class="k">' + pp.n + ' 节</span>' +
-        '<span class="v' + (f ? ' f' : '') + (long ? ' long' : '') + '"></span>' +
+        '<span class="v' + (f ? ' f' : '') + (blk ? ' blk' : '') + (long ? ' long' : '') + '"></span>' +
         '<span class="t">' + pp.from + '</span>' +
-        '<span class="s' + (f ? ' f' : '') + '">' + (f ? '空闲' : '占用') + '</span>' +
+        '<span class="s' + (f ? ' f' : '') + '">' + (blk ? '封楼' : (f ? '空闲' : '占用')) + '</span>' +
         '</div>';
     }).join('');
 
